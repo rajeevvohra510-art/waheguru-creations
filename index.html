@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEADLINE-DUO | Class 9 Academic Assistance</title>
+<style>
+:root{
+  --bg:#080910;--panel:#111321;--panel2:#151a30;--text:#f5f6ff;
+  --muted:#a5a9bd;--lime:#c5ff38;--line:rgba(167,177,255,.20);
+  --purple:#8d8cff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 50% 20%,rgba(55,61,120,.23),transparent 55%),
+  radial-gradient(ellipse at 90% 70%,rgba(45,63,125,.13),transparent 45%),
+  var(--bg);color:var(--text);font:15px/1.6 Arial,Helvetica,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 48px));margin:0 auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,9,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(160,170,255,.08)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{font-size:1.05rem;font-weight:900;letter-spacing:1.2px;white-space:nowrap}
+.brand span{color:#aab6ff}
+.links{display:flex;align-items:center;gap:30px;margin-left:auto}
+.links a{font-size:.78rem;color:#aeb2c6;transition:color .2s}
+.links a:hover{color:var(--lime)}
+.order{background:var(--lime);color:#10130a;padding:11px 17px;border-radius:7px;font-weight:800;font-size:.75rem;white-space:nowrap;box-shadow:0 0 24px rgba(197,255,56,.12)}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:7px}
+.hero{min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 0 100px}
+.tag,.kicker{color:var(--lime);font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(3.6rem,9vw,6.6rem);line-height:.98;letter-spacing:-3px;margin:34px 0 24px;font-weight:900}
+.hero h1 span{display:block}
+.slogan{font-size:1.02rem;line-height:1.55;font-weight:800;margin:0 0 18px}
+.hero-copy{max-width:520px;color:#b4b7c8;font-size:.82rem;line-height:1.7;margin:0}
+section.content-section{padding:78px 0 92px}
+.section-head{margin-bottom:30px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-1.4px;margin:12px 0 12px}
+.intro{color:var(--muted);max-width:660px;font-size:.84rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{min-height:170px;padding:25px 24px;background:linear-gradient(145deg,rgba(27,31,54,.86),rgba(13,16,29,.92));border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,.12)}
+.card h3{font-size:1.02rem;margin:8px 0 7px}
+.card p{font-size:.78rem;line-height:1.65;color:#b1b5c9;margin:0}
+.card-mark{width:39px;height:39px;border:1px solid rgba(151,153,255,.65);border-radius:50%;display:grid;place-items:center;color:#e6e6ff;font-weight:700;font-size:.82rem;margin-bottom:14px}
+.founders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.founder-card{min-height:150px}
+.founder-card .card-mark{width:43px;height:43px;font-size:1rem}
+.role{font-size:.65rem;letter-spacing:1px;color:var(--lime);font-weight:800;text-transform:uppercase}
+.founder-card h3{margin:8px 0 2px}
+.story-box{padding:28px 30px;background:linear-gradient(120deg,rgba(23,27,48,.95),rgba(15,20,40,.9));border:1px solid rgba(155,164,255,.28);border-radius:13px;box-shadow:0 20px 45px rgba(0,0,0,.15)}
+.story-box h3{margin:0 0 10px;font-size:1.05rem}
+.story-box p{font-size:.78rem;color:#c0c3d2;line-height:1.75;margin:0 0 12px}
+.story-box p:last-child{margin-bottom:0}
+.story-box strong{color:var(--lime)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.price-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;background:rgba(20,24,42,.9);border:1px solid var(--line);border-radius:9px;font-size:.82rem}
+.amount{color:var(--lime);font-weight:800;white-space:nowrap}
+.note{color:var(--muted);font-size:.76rem;margin:13px 0 0}
+.enquiry-wrap{display:flex;justify-content:center;padding-top:25px}
+.contact{width:min(460px,100%);padding:25px 24px 23px;background:linear-gradient(145deg,rgba(24,29,53,.98),rgba(13,16,30,.98));border:1px solid rgba(153,164,255,.22);border-radius:12px;box-shadow:0 22px 55px rgba(0,0,0,.28)}
+.contact h2{font-size:1.08rem;margin:0 0 6px;letter-spacing:0}
+.contact .muted{font-size:.72rem;line-height:1.6;color:#aeb3c7;margin:0 0 16px}
+.contact-form label{display:block;font-size:.7rem;font-weight:700;color:#f2f3fb;margin:12px 0 5px}
+.contact-form input,.contact-form select,.contact-form textarea{
+  display:block;width:100%;padding:11px 12px;background:rgba(8,10,20,.72);
+  border:1px solid rgba(147,158,255,.20);border-radius:7px;color:#f5f6ff;
+  font:inherit;font-size:.76rem;outline:none
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#8d91ff}
+.contact-form select{color:#f2f3fb}
+.contact-form select option{background:#111321;color:#fff}
+.contact-form textarea{min-height:76px;resize:vertical}
+.contact-form .submit{width:100%;margin:14px 0 0;padding:12px;border:0;border-radius:7px;background:var(--lime);color:#11150a;font-weight:800;font-size:.75rem;cursor:pointer}
+footer{border-top:1px solid rgba(160,170,255,.10);padding:24px 0;color:#858ba2;font-size:.72rem}
+@media(max-width:760px){
+  .container{width:min(100% - 34px,600px)}
+  nav{height:68px}.menu{display:block}
+  .links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:#0c0e19;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+  .links.show{display:flex}
+  .order{margin-left:auto;padding:10px 12px;font-size:.68rem}
+  .hero{min-height:510px;padding:70px 0 78px}
+  .hero h1{font-size:clamp(3.2rem,15vw,5rem);letter-spacing:-2px}
+  section.content-section{padding:62px 0 70px}
+  .grid{grid-template-columns:1fr}
+  .founders,.prices{grid-template-columns:1fr}
+  .card{min-height:unset}
+  .story-box{padding:23px 20px}
+  .contact{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">DEADLINE-DUO.</a>
+    <button class="menu" id="menuButton" type="button" aria-expanded="false">MENU</button>
+    <div class="links" id="navLinks">
+      <a href="#services">WHAT WE DO</a>
+      <a href="#founders">THE PEOPLE BEHIND IT</a>
+      <a href="#story">OUR STORY</a>
+    </div>
+    <a class="order" href="#contact">Order Enquiry ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="home">
+  <div class="tag">✦ STUDENT-POWERED ACADEMIC ASSISTANCE</div>
+  <h1>DEADLINE-<span>DUO.</span></h1>
+  <div class="slogan">Stop Watching Reels.<br>Start Paying Bills.</div>
+  <p class="hero-copy">Schoolwork piling up? Need a helping hand? Get friendly guidance with your Class 9 classwork and homework.</p>
+</section>
+
+<section class="content-section container" id="services">
+  <div class="section-head">
+    <div class="kicker">01 / WHAT WE DO</div>
+    <h2>Schoolwork. Simplified.</h2>
+    <p class="intro">Academic assistance for Class 9 students with school-assigned classwork, homework and chapter work.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-mark">??</div>
+      <h3>Classwork</h3>
+      <p>Guidance and assistance with your daily school classwork.</p>
+    </article>
+    <article class="card">
+      <div class="card-mark">??</div>
+      <h3>Homework</h3>
+      <p>Help understanding, preparing and organising school-assigned homework.</p>
+    </article>
+    <article class="card">
+      <div class="card-mark">?</div>
+      <h3>Chapter Work</h3>
+      <p>Assistance with questions, diagrams, labelling, summaries and other chapter tasks.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content-section container" id="founders">
+  <div class="section-head">
+    <div class="kicker">02 / THE PEOPLE BEHIND IT</div>
+    <h2>Meet The Duo.</h2>
+    <p class="intro">Two friends. One shared idea.</p>
+  </div>
+  <div class="grid founders">
+    <article class="card founder-card">
+      <div class="card-mark">H</div>
+      <h3>Hardik Vohra</h3>
+      <div class="role">Co-founder</div>
+    </article>
+    <article class="card founder-card">
+      <div class="card-mark">A</div>
+      <h3>Aarav Singh</h3>
+      <div class="role">Co-founder</div>
+    </article>
+  </div>
+</section>
+
+<section class="content-section container" id="story">
+  <div class="section-head">
+    <div class="kicker">03 / OUR STORY</div>
+    <h2>How It Started.</h2>
+  </div>
+  <div class="story-box">
+    <h3>From helping friends to Deadline-Duo.</h3>
+    <p>We're two friends who try to stay on top of our schoolwork and complete it on time. Other students started asking us for help, so we decided to offer paid academic assistance. Deadline-Duo is focused on <strong>Class 9</strong> school-assigned work.</p>
+    <p>We are an independent student service and are not affiliated with or endorsed by the school.</p>
+  </div>
+</section>
+
+<section class="content-section container" id="pricing">
+  <div class="section-head">
+    <div class="kicker">04 / PRICING</div>
+    <h2>Pricing list.</h2>
+    <p class="intro">Prices are in Indian rupees. Confirm the task and final price before starting.</p>
+  </div>
+  <div class="prices">
+    <div class="price-row"><span>Diagram</span><b class="amount">INR 3</b></div>
+    <div class="price-row"><span>Labelling</span><b class="amount">INR 2</b></div>
+    <div class="price-row"><span>Very Short Questions</span><b class="amount">INR 5</b></div>
+    <div class="price-row"><span>Short Questions</span><b class="amount">INR 7</b></div>
+    <div class="price-row"><span>Long Questions</span><b class="amount">INR 12</b></div>
+    <div class="price-row"><span>Fill Ups / Chapter</span><b class="amount">INR 10</b></div>
+    <div class="price-row"><span>True / False / Chapter</span><b class="amount">INR 8</b></div>
+    <div class="price-row"><span>Word Meanings / Glossary / Chapter</span><b class="amount">INR 9</b></div>
+    <div class="price-row"><span>Summary / Chapter</span><b class="amount">INR 20</b></div>
+  </div>
+  <p class="note">Using our pen: INR 3 extra.</p>
+  <p class="note"><strong>Note:</strong> We do not take SST (Social Studies) work.</p>
+</section>
+
+<section class="content-section container" id="contact">
+  <div class="enquiry-wrap">
+    <div class="contact">
+      <h2>Start an enquiry ↗</h2>
+      <p class="muted">Fill in the details and continue to WhatsApp. Please don't include passwords or private information.</p>
+      <form class="contact-form" id="contactForm">
+        <label for="studentName">Your first name</label>
+        <input id="studentName" type="text" required placeholder="Enter your first name">
+        <label for="serviceType">What do you need help with?</label>
+        <select id="serviceType" required>
+          <option value="" selected disabled>Choose a service</option>
+          <option>Classwork</option>
+          <option>Homework</option>
+          <option>Chapter Work</option>
+          <option>Other</option>
+        </select>
+        <label for="workDetails">Work details</label>
+        <textarea id="workDetails" required placeholder="Mention the subject, chapter and what help you need"></textarea>
+        <button class="submit" type="submit">Send Enquiry via WhatsApp ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="container">DEADLINE-DUO. &nbsp;|&nbsp; Student-powered academic assistance</div></footer>
+
+<script>
+const menuButton=document.getElementById('menuButton');
+const navLinks=document.getElementById('navLinks');
+menuButton.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('show');
+  menuButton.setAttribute('aria-expanded',String(open));
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  navLinks.classList.remove('show');
+  menuButton.setAttribute('aria-expanded','false');
+}));
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('studentName').value.trim();
+  const service=document.getElementById('serviceType').value;
+  const details=document.getElementById('workDetails').value.trim();
+  const phone='919828105357';
+  const message='Hello Deadline-Duo, my name is '+name+'. I need help with '+service+'. Work details: '+details;
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+});
+</script>
+</body>
+</html>
